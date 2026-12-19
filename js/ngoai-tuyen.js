@@ -18,31 +18,17 @@
  <p>Đang kiểm tra dữ liệu trên máy…</p>
  <progress max="100" aria-label="Tiến độ tải"></progress>
  <small role="status">Nên dùng Wi-Fi và giữ ứng dụng mở.</small>
- <button type="button" disabled>Đang kiểm tra…</button>
- <button id="zipChoose" type="button" hidden>Dùng tệp ZIP có sẵn</button>
- <input id="zipFile" type="file" accept=".zip,application/zip" hidden>
- <small id="zipHint" hidden>Chọn bản QuizPro đầy đủ trong thư mục Tải xuống. Không cần giải nén.</small>`
+ <button type="button" disabled>Đang kiểm tra…</button>`
  document.body.append(gate)
  const action=gate.querySelector('button')
- const choose=gate.querySelector('#zipChoose'),input=gate.querySelector('#zipFile')
- let canImport=false,lastMessage=0
- try{new DecompressionStream('deflate-raw');canImport=true}catch{}
- choose.onclick=()=>input.click()
- input.onchange=()=>{
-  const file=input.files[0]
-  if(!file||!reg?.active)return
-  input.value=''
-  failed=paused=false
-  choose.disabled=true
-  reg.active.postMessage({qp13:'import',file})
- }
+ let lastMessage=0
  gate.oncancel=e=>e.preventDefault()
  gate.onkeydown=e=>e.stopPropagation()
  function showGate(){
   if(!gate.open)gate.showModal()
  }
  function fail(message){
-  failed=true;requested=false;choose.disabled=false
+  failed=true;requested=false
   note.textContent=message
   gate.querySelector('p').textContent=message
   gate.querySelector('small').textContent='Các tệp đã lưu sẽ được giữ lại.'
@@ -99,15 +85,13 @@
    else{
     showGate()
     const mb=(done/1e6).toFixed(1)+' / '+Math.ceil(total/1e6)+' MB'
-    choose.hidden=gate.querySelector('#zipHint').hidden=!canImport||!!msg.local
-    choose.disabled=false
-    gate.querySelector('h2').textContent=paused?'Đã tạm dừng':msg.local?'Đang lưu từ ZIP':running?'Đang tải QuizPro':'Chuẩn bị QuizPro'
+    gate.querySelector('h2').textContent=paused?'Đã tạm dừng':running?'Đang tải QuizPro':'Chuẩn bị QuizPro'
     gate.querySelector('p').textContent=percent+'% · '+mb
     gate.querySelector('progress').value=percent
     const speed=msg.rate>0?(msg.rate>=1000000?(msg.rate/1e6).toFixed(2)+' MB/s':Math.ceil(msg.rate/1000)+' KB/s'):''
     const minutes=speed?Math.ceil((total-done)/msg.rate/60):0
     const eta=minutes>1?' · Còn khoảng '+minutes+' phút':''
-    gate.querySelector('small').textContent=paused?'Tiếp tục từ phần đã lưu.':msg.local?'Đang kiểm tra từng tệp trên máy.':speed?speed+eta+' · Giữ ứng dụng mở.':'Giữ ứng dụng mở. Nên dùng Wi-Fi.'
+    gate.querySelector('small').textContent=paused?'Tiếp tục từ phần đã lưu.':speed?speed+eta+' · Giữ ứng dụng mở.':'Giữ ứng dụng mở. Nên dùng Wi-Fi.'
 
     action.disabled=false;action.textContent=running?'Tạm dừng':'Tiếp tục'
     if(problem||(!navigator.onLine&&!running&&!paused))return fail(problem||'Đang chờ kết nối mạng.')

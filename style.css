@@ -1985,5 +1985,3 @@ body[data-view=quiz] .play :is(.topRow button,[data-go=skip]):active{transform:s
 #firstSetup button{width:100%;min-height:48px;margin-top:20px;border-radius:14px;background:var(--soft);color:var(--ink);font-weight:700}
 body:has(#firstSetup[open]){overflow:hidden}
 
-#firstSetup #zipChoose{border:1px solid var(--edge);background:transparent;margin-top:10px}
-#firstSetup #zipHint{margin-top:8px;font-size:.82rem}
