@@ -1969,3 +1969,18 @@ body[data-view=quiz] .play :is(.topRow button,[data-go=skip]):active{transform:s
  #inkLog #allInk{font-size:14px;padding:7px}
  #inkLog .logPages button{padding:6px 8px;font-size:13px}
 }
+
+#firstSetup {
+ width:min(90vw,400px);margin:auto;padding:clamp(18px,6vw,30px);
+ border:1px solid var(--edge);border-radius:26px;
+ background:var(--panel);color:var(--ink);text-align:center;
+ max-height:90dvh;overflow:auto;box-shadow:0 15px 65px #0002
+}
+#firstSetup::backdrop{background:var(--bg)}
+#firstSetup img{border-radius:15px}
+#firstSetup h2{font-size:1.35rem;margin:14px 0 8px}
+#firstSetup p{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+#firstSetup progress{display:block;width:100%;height:16px;margin:18px 0;accent-color:var(--accent)}
+#firstSetup small{display:block;font-size:.94rem;line-height:1.5;color:var(--muted)}
+#firstSetup button{width:100%;min-height:48px;margin-top:20px;border-radius:14px;background:var(--soft);color:var(--ink);font-weight:700}
+body:has(#firstSetup[open]){overflow:hidden}
