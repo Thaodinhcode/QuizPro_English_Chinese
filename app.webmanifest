@@ -1,0 +1,4 @@
+{
+"name":"QuizPro · Tiếng Anh & Tiếng Trung","short_name":"QuizPro","id":"./","start_url":"./","scope":"./","display":"standalone","lang":"vi","theme_color":"#422083","background_color":"#291356",
+"icons":[{"src":"assets/icons/icon192.png","sizes":"192x192","type":"image/png"},{"src":"assets/icons/icon512.png","sizes":"512x512","type":"image/png"},{"src":"assets/icons/icon512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]
+}

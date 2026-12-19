@@ -1,0 +1,49 @@
+QUIZPRO V22.1 • HƯỚNG DẪN CÀI TRÊN ĐIỆN THOẠI
+
+Nếu bạn đã dùng V22, có thể giải nén riêng bản cập nhật V22 lên V22.1. Chép đè các tệp trong đó vào đúng thư mục có index.html. Giữ tất cả thư mục dữ liệu cũ. Sau khi đăng, mở trang khi có mạng, đóng hết các tab và cửa sổ QuizPro rồi mở lại. Bấm Tải ngoại tuyến hoặc Tiếp tục nếu ứng dụng báo thiếu dữ liệu. Chờ báo Sẵn sàng ngoại tuyến. Không xóa bộ nhớ trang.
+
+1. Cập nhật GitHub Pages trên máy tính
+
+• Giải nén QuizPro-V22.1.zip. Sao lưu các thay đổi riêng trong dự án hiện tại.
+• Chép NỘI DUNG bên trong QuizPro-V22.1 vào thư mục đang có index.html của trang cũ. Giữ nguyên .git, đường dẫn và cấu hình Pages. Không chép lồng cả thư mục vào dự án.
+• Nhớ chép cả .gitattributes và .nojekyll cùng sw.js, app.webmanifest, các tệp biểu tượng, packs, photos, thumb, tracks, licenses và lofi.mp3. Thư mục audio cũ có thể giữ nguyên. V22.1 không tải nó.
+• Dùng Git Bash trong dự án, ví dụ đường dẫn dự án cũ của bạn
+
+cd /d/QuizPro-English_Chinese
+git status
+git add .
+git diff --cached --stat
+
+• Kiểm tra danh sách, nhấn q nếu Git đang hiển thị nhiều dòng. Khi chắc chắn chỉ có các thay đổi cần đăng, chạy
+
+git commit -m "QuizPro V22.1 offline"
+git push
+
+• Không đăng nguyên file ZIP lên GitHub. Đợi Pages triển khai xong và mở địa chỉ trang cũ. Tìm mục Từ vựng và nút Tải dữ liệu. Nếu thấy V12 thì tải lại trang sau khi kiểm tra trạng thái triển khai. Đừng xóa dữ liệu trang nếu cần giữ tiến độ.
+• Nếu bạn tự sửa các tệp trang hoặc thêm tài nguyên, hãy chạy python build.py trong thư mục trang trước khi commit để cập nhật mã kiểm tra tệp và sw.js. Gói có sẵn đã chạy bước này.
+
+2. Cài ứng dụng trước khi tải dữ liệu
+
+Android
+Mở đường dẫn GitHub Pages bằng Chrome thường. Chạm Cài ứng dụng. Nếu hiện hướng dẫn, mở menu ⋮ rồi chọn Cài đặt và tạo lối tắt hoặc Thêm vào màn hình chính. Chọn Cài đặt và xác nhận. Tên mục thay đổi theo phiên bản. Tránh tạo lối tắt đơn thuần nếu có lựa chọn cài đặt.
+
+iPhone
+Mở trang trong Safari, nhấn Chia sẻ rồi Thêm vào MH chính. Bật Mở dưới dạng ứng dụng web nếu có. Chọn Thêm.
+
+3. Tải một lần trong ứng dụng đã cài
+
+• Kết nối Wi-Fi, mở biểu tượng QuizPro trên màn hình chính. Dữ liệu được lưu riêng theo thiết bị và môi trường ứng dụng. Nên có ít nhất 500 MB trống để có chỗ lưu dữ liệu và tệp tạm.
+• Bấm Tải dữ liệu, giữ màn hình sáng và ứng dụng mở. Nếu gián đoạn, mở lại và bấm Tiếp tục. QuizPro kiểm tra các tệp đã lưu và tải phần còn thiếu.
+• Đợi dấu ✓ Sẵn sàng ngoại tuyến 100%. Chỉ thấy biểu tượng trên màn hình chưa có nghĩa là đã tải hết.
+• Đóng ứng dụng, bật chế độ máy bay và tắt Wi-Fi, mở lại từ biểu tượng, thử cả loa từ, câu ví dụ và nhạc. Khi mất mạng, các đường dẫn nguồn bên ngoài sẽ không mở được.
+• Không xóa bộ nhớ trình duyệt hoặc dữ liệu ứng dụng. Thiết bị có thể thu hồi bộ nhớ khi thiếu dung lượng. Khi đó cần kết nối lại để bổ sung tệp thiếu. Tiến độ không đồng bộ giữa thiết bị.
+• Sau khi cập nhật phiên bản, đóng tất cả cửa sổ QuizPro và mở lại khi có mạng. Nếu chưa đủ 100%, bấm Tiếp tục để bổ sung phần thay đổi.
+
+4. Sổ từ vựng và nét viết
+
+• Chỉ nút Turn lật thẻ. Chạm trực tiếp vào từ để nghe. Chạm câu để nghe và bật Bản dịch nếu muốn xem thêm tiếng Việt.
+• Chọn Từ vựng → Tiếng Anh hoặc Tiếng Trung, lọc chủ đề và Part. Chạm vào khung câu ví dụ để nghe cả câu. Chạm lần nữa để dừng.
+• Nét viết tự chạy trên thẻ tiếng Trung và khi chấm bài. Chạm ô nét để phóng to, bài sẽ tạm dừng cho đến khi đóng. Nếu thiết bị bật giảm chuyển động, hình nhỏ hiện chữ hoàn chỉnh và bạn vẫn có thể mở để xem từng nét.
+• Để biết nguồn và giới hạn của các bản ghi, đọc README.txt.
+
+• Khi chấm bài tiếng Anh hoặc Trung, kéo thanh tốc độ từ 0,1× đến 0,9× rồi thả để nghe. QuizPro lưu tốc độ nghe chậm trên máy. Nếu giọng bị rung ở tốc độ thấp, thử mức 0,6× đến 0,8×. Nghe lại luôn phát bản gốc ở 1×.
